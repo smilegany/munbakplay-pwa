@@ -73,7 +73,8 @@ const HomePage = () => {
       price: '₩85,000',
       participants: '15명',
       gradient: 'var(--gradient-primary)',
-      emoji: '🏔️'
+      emoji: '🏔️',
+      image: '/images/sunrise.jpeg'
     },
     {
       id: 2,
@@ -83,7 +84,8 @@ const HomePage = () => {
       price: '₩35,000',
       participants: '28명',
       gradient: 'var(--gradient-secondary)',
-      emoji: '🚴'
+      emoji: '🚴',
+      image: '/images/hanriver.jpeg'
     },
     {
       id: 3,
@@ -93,7 +95,8 @@ const HomePage = () => {
       price: '₩15,000',
       participants: '12명',
       gradient: 'var(--gradient-warm)',
-      emoji: '🏃'
+      emoji: '🏃',
+      image: '/images/running.png'
     }
   ])
 
@@ -125,44 +128,102 @@ const HomePage = () => {
   }
 
   return (
-    <div className="home-screen">
-      {/* Header */}
-      <div className="header">
-        <div className="header-left">
-          <button className="header-icon">👤</button>
-        </div>
-        <div className="header-right">
-          <button className="header-icon">🔔</button>
-          <button className="header-icon">📩</button>
-        </div>
-      </div>
+    <div style={{
+      minHeight: '100vh',
+      background: 'linear-gradient(135deg, #FEF7F0 0%, #FAE8E0 100%)',
+      paddingBottom: '80px',
+      paddingTop: '0px',
+      marginTop: '0px'
+    }}>
 
-      {/* Welcome Section with Image Background */}
-      <div className="welcome-section">
-        <div className="welcome-title">WELCOME</div>
-        <h1 className="welcome-heading">Let's Munbakplay!</h1>
-        <p className="welcome-subtitle">
+      {/* Welcome Section */}
+      <div className="welcome-section" style={{
+        textAlign: 'center',
+        background: '#FFFFFF',
+        margin: '0px 20px 20px 20px',
+        marginTop: '0px',
+        borderRadius: '20px',
+        boxShadow: '0 2px 8px rgba(0, 0, 0, 0.08)',
+        border: 'none',
+        borderTop: 'none'
+      }}>
+        <div style={{
+          display: 'inline-block',
+          background: '#059669',
+          color: '#FFFFFF',
+          padding: '6px 16px',
+          borderRadius: '20px',
+          fontSize: '12px',
+          fontWeight: '600',
+          marginBottom: '16px'
+        }}>WELCOME</div>
+        <h1 style={{
+          fontSize: '28px',
+          fontWeight: '700',
+          color: '#1F2937',
+          marginBottom: '12px'
+        }}>Let's Munbakplay!</h1>
+        <p style={{
+          color: '#6B7280',
+          fontSize: '16px',
+          lineHeight: '1.6',
+          margin: '0'
+        }}>
           금수강산 아웃도어의 모든 순간을 함께하세요.<br />
           안전한 버디와 함께하는 특별한 도전이 기다립니다.
         </p>
       </div>
 
       {/* Onboarding Tasks */}
-      <div className="onboarding-tasks">
+      <div style={{ padding: '0 20px', marginBottom: '24px' }}>
         {tasks.map((task) => (
           <div 
             key={task.id}
-            className="task-item"
             onClick={() => handleTaskClick(task.id)}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              padding: '20px',
+              background: '#FFFFFF',
+              borderRadius: '16px',
+              marginBottom: '12px',
+              cursor: 'pointer',
+              boxShadow: '0 2px 8px rgba(0, 0, 0, 0.05)',
+              border: '2px solid transparent',
+              transition: 'all 0.3s ease'
+            }}
+            onMouseEnter={(e) => {
+              e.target.style.transform = 'translateY(-2px)';
+              e.target.style.boxShadow = '0 4px 16px rgba(0, 0, 0, 0.1)';
+              e.target.style.borderColor = '#059669';
+            }}
+            onMouseLeave={(e) => {
+              e.target.style.transform = 'translateY(0)';
+              e.target.style.boxShadow = '0 2px 8px rgba(0, 0, 0, 0.05)';
+              e.target.style.borderColor = 'transparent';
+            }}
           >
-            <div className="task-left">
-              <span className="task-icon">{task.icon}</span>
-              <div className="task-content">
-                <h3 style={{ color: '#111827', fontSize: '1.1em', marginBottom: '5px', fontWeight: '600' }}>{task.title}</h3>
-                <p style={{ color: '#374151', fontSize: '0.9em', margin: '0' }}>{task.description}</p>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+              <span style={{ fontSize: '24px' }}>{task.icon}</span>
+              <div>
+                <h3 style={{ 
+                  color: '#1F2937', 
+                  fontSize: '16px', 
+                  marginBottom: '4px', 
+                  fontWeight: '600' 
+                }}>{task.title}</h3>
+                <p style={{ 
+                  color: '#6B7280', 
+                  fontSize: '14px', 
+                  margin: '0' 
+                }}>{task.description}</p>
               </div>
             </div>
-            <span className={`task-status ${task.completed ? 'task-completed' : ''}`}>
+            <span style={{
+              fontSize: '20px',
+              color: task.completed ? '#059669' : '#6B7280'
+            }}>
               {task.completed ? '✓' : '→'}
             </span>
           </div>
@@ -170,18 +231,75 @@ const HomePage = () => {
       </div>
 
       {/* Buddy System Card */}
-      <div className="buddy-card">
-        <div className="buddy-header">
-          <div className="buddy-title">🤝 오늘의 버디 매칭</div>
-          <div className="buddy-points">💎 2,847 BP</div>
+      <div style={{
+        background: 'linear-gradient(135deg, #059669 0%, #10B981 100%)',
+        margin: '20px',
+        padding: '24px',
+        borderRadius: '20px',
+        boxShadow: '0 4px 16px rgba(5, 150, 105, 0.2)'
+      }}>
+        <div style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          marginBottom: '20px'
+        }}>
+          <div style={{
+            fontSize: '18px',
+            fontWeight: '700',
+            color: '#FFFFFF'
+          }}>🤝 오늘의 버디 매칭</div>
+          <div style={{
+            background: 'rgba(255, 255, 255, 0.2)',
+            padding: '8px 16px',
+            borderRadius: '20px',
+            backdropFilter: 'blur(10px)',
+            fontWeight: '600',
+            color: '#FFFFFF',
+            fontSize: '14px'
+          }}>💎 2,847 BP</div>
         </div>
         
-        <div className="buddy-match-grid">
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(3, 1fr)',
+          gap: '12px',
+          marginBottom: '20px'
+        }}>
           {buddyMatches.map((buddy) => (
-            <div key={buddy.id} className="buddy-match-item">
-              <div className="buddy-avatar">{buddy.avatar}</div>
-              <div className="buddy-name">{buddy.name}</div>
-              <div className="match-rate">{buddy.matchRate}</div>
+            <div key={buddy.id} style={{
+              background: 'rgba(255, 255, 255, 0.15)',
+              padding: '16px 12px',
+              borderRadius: '12px',
+              textAlign: 'center',
+              cursor: 'pointer',
+              transition: 'all 0.3s ease',
+              border: '1px solid rgba(255, 255, 255, 0.1)'
+            }}>
+              <div style={{
+                width: '44px',
+                height: '44px',
+                borderRadius: '50%',
+                background: '#FFFFFF',
+                color: '#059669',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                margin: '0 auto 8px',
+                fontWeight: '700',
+                fontSize: '16px'
+              }}>{buddy.avatar}</div>
+              <div style={{
+                fontSize: '13px',
+                marginBottom: '4px',
+                color: '#FFFFFF',
+                fontWeight: '600'
+              }}>{buddy.name}</div>
+              <div style={{
+                fontSize: '11px',
+                color: '#F0FDF4',
+                fontWeight: '600'
+              }}>{buddy.matchRate}</div>
             </div>
           ))}
         </div>
@@ -189,21 +307,31 @@ const HomePage = () => {
         <div style={{ 
           display: 'grid', 
           gridTemplateColumns: 'repeat(2, 1fr)', 
-          gap: '10px' 
+          gap: '12px' 
         }}>
           <div style={{ 
-            background: 'rgba(255,255,255,0.2)', 
-            padding: '10px', 
-            borderRadius: '10px', 
-            textAlign: 'center' 
+            background: 'rgba(255,255,255,0.15)', 
+            padding: '12px', 
+            borderRadius: '12px', 
+            textAlign: 'center',
+            color: '#FFFFFF',
+            fontSize: '14px',
+            fontWeight: '600',
+            cursor: 'pointer',
+            border: '1px solid rgba(255, 255, 255, 0.1)'
           }}>
             🚨 SOS 긴급구조
           </div>
           <div style={{ 
-            background: 'rgba(255,255,255,0.2)', 
-            padding: '10px', 
-            borderRadius: '10px', 
-            textAlign: 'center' 
+            background: 'rgba(255,255,255,0.15)', 
+            padding: '12px', 
+            borderRadius: '12px', 
+            textAlign: 'center',
+            color: '#FFFFFF',
+            fontSize: '14px',
+            fontWeight: '600',
+            cursor: 'pointer',
+            border: '1px solid rgba(255, 255, 255, 0.1)'
           }}>
             📍 실시간 위치공유
           </div>
@@ -213,97 +341,137 @@ const HomePage = () => {
       {/* Quick Actions */}
       <div style={{ padding: '20px' }}>
         <h3 style={{ 
-          fontSize: '1.2em', 
+          fontSize: '20px', 
           fontWeight: '700', 
-          marginBottom: '15px', 
-          color: '#111827' 
+          marginBottom: '16px', 
+          color: '#1F2937' 
         }}>
           빠른 시작
         </h3>
         <div style={{ 
           display: 'grid', 
           gridTemplateColumns: 'repeat(2, 1fr)', 
-          gap: '15px' 
+          gap: '12px' 
         }}>
           <button 
-            className="quick-action-btn" 
             onClick={() => handleQuickAction('explore')}
             style={{ 
-              background: 'var(--bg-white)', 
+              background: '#FFFFFF', 
               padding: '20px', 
-              borderRadius: '12px', 
-              border: '2px solid var(--border)', 
+              borderRadius: '16px', 
+              border: '2px solid #E5E7EB', 
               cursor: 'pointer', 
-              transition: 'all 0.3s', 
+              transition: 'all 0.3s ease', 
               display: 'flex', 
               flexDirection: 'column', 
               alignItems: 'center', 
-              gap: '10px' 
+              gap: '8px',
+              boxShadow: '0 2px 8px rgba(0, 0, 0, 0.05)'
+            }}
+            onMouseEnter={(e) => {
+              e.target.style.transform = 'translateY(-2px)';
+              e.target.style.borderColor = '#059669';
+              e.target.style.boxShadow = '0 4px 16px rgba(0, 0, 0, 0.1)';
+            }}
+            onMouseLeave={(e) => {
+              e.target.style.transform = 'translateY(0)';
+              e.target.style.borderColor = '#E5E7EB';
+              e.target.style.boxShadow = '0 2px 8px rgba(0, 0, 0, 0.05)';
             }}
           >
-            <span style={{ fontSize: '2em' }}>🔍</span>
-            <span style={{ fontWeight: '600', color: '#111827' }}>이벤트 찾기</span>
-            <span style={{ fontSize: '0.85em', color: '#374151' }}>1,022개 이벤트</span>
+            <span style={{ fontSize: '32px' }}>🔍</span>
+            <span style={{ fontWeight: '600', color: '#1F2937', fontSize: '14px' }}>이벤트 찾기</span>
+            <span style={{ fontSize: '12px', color: '#6B7280' }}>1,022개 이벤트</span>
           </button>
           <button 
-            className="quick-action-btn" 
             onClick={() => handleQuickAction('buddy')}
             style={{ 
-              background: 'var(--bg-white)', 
+              background: '#FFFFFF', 
               padding: '20px', 
-              borderRadius: '12px', 
-              border: '2px solid var(--border)', 
+              borderRadius: '16px', 
+              border: '2px solid #E5E7EB', 
               cursor: 'pointer', 
-              transition: 'all 0.3s', 
+              transition: 'all 0.3s ease', 
               display: 'flex', 
               flexDirection: 'column', 
               alignItems: 'center', 
-              gap: '10px' 
+              gap: '8px',
+              boxShadow: '0 2px 8px rgba(0, 0, 0, 0.05)'
+            }}
+            onMouseEnter={(e) => {
+              e.target.style.transform = 'translateY(-2px)';
+              e.target.style.borderColor = '#059669';
+              e.target.style.boxShadow = '0 4px 16px rgba(0, 0, 0, 0.1)';
+            }}
+            onMouseLeave={(e) => {
+              e.target.style.transform = 'translateY(0)';
+              e.target.style.borderColor = '#E5E7EB';
+              e.target.style.boxShadow = '0 2px 8px rgba(0, 0, 0, 0.05)';
             }}
           >
-            <span style={{ fontSize: '2em' }}>🤝</span>
-            <span style={{ fontWeight: '600', color: '#111827' }}>버디 매칭</span>
-            <span style={{ fontSize: '0.85em', color: '#374151' }}>새로운 도전</span>
+            <span style={{ fontSize: '32px' }}>🤝</span>
+            <span style={{ fontWeight: '600', color: '#1F2937', fontSize: '14px' }}>버디 매칭</span>
+            <span style={{ fontSize: '12px', color: '#6B7280' }}>새로운 도전</span>
           </button>
           <button 
-            className="quick-action-btn" 
             onClick={() => handleQuickAction('community')}
             style={{ 
-              background: 'var(--bg-white)', 
+              background: '#FFFFFF', 
               padding: '20px', 
-              borderRadius: '12px', 
-              border: '2px solid var(--border)', 
+              borderRadius: '16px', 
+              border: '2px solid #E5E7EB', 
               cursor: 'pointer', 
-              transition: 'all 0.3s', 
+              transition: 'all 0.3s ease', 
               display: 'flex', 
               flexDirection: 'column', 
               alignItems: 'center', 
-              gap: '10px' 
+              gap: '8px',
+              boxShadow: '0 2px 8px rgba(0, 0, 0, 0.05)'
+            }}
+            onMouseEnter={(e) => {
+              e.target.style.transform = 'translateY(-2px)';
+              e.target.style.borderColor = '#059669';
+              e.target.style.boxShadow = '0 4px 16px rgba(0, 0, 0, 0.1)';
+            }}
+            onMouseLeave={(e) => {
+              e.target.style.transform = 'translateY(0)';
+              e.target.style.borderColor = '#E5E7EB';
+              e.target.style.boxShadow = '0 2px 8px rgba(0, 0, 0, 0.05)';
             }}
           >
-            <span style={{ fontSize: '2em' }}>👥</span>
-            <span style={{ fontWeight: '600', color: '#111827' }}>커뮤니티</span>
-            <span style={{ fontSize: '0.85em', color: '#374151' }}>함께하기</span>
+            <span style={{ fontSize: '32px' }}>👥</span>
+            <span style={{ fontWeight: '600', color: '#1F2937', fontSize: '14px' }}>커뮤니티</span>
+            <span style={{ fontSize: '12px', color: '#6B7280' }}>함께하기</span>
           </button>
           <button 
-            className="quick-action-btn" 
             onClick={() => handleQuickAction('safety')}
             style={{ 
-              background: 'var(--bg-white)', 
+              background: '#FFFFFF', 
               padding: '20px', 
-              borderRadius: '12px', 
-              border: '2px solid var(--border)', 
+              borderRadius: '16px', 
+              border: '2px solid #E5E7EB', 
               cursor: 'pointer', 
-              transition: 'all 0.3s', 
+              transition: 'all 0.3s ease', 
               display: 'flex', 
               flexDirection: 'column', 
               alignItems: 'center', 
-              gap: '10px' 
+              gap: '8px',
+              boxShadow: '0 2px 8px rgba(0, 0, 0, 0.05)'
+            }}
+            onMouseEnter={(e) => {
+              e.target.style.transform = 'translateY(-2px)';
+              e.target.style.borderColor = '#059669';
+              e.target.style.boxShadow = '0 4px 16px rgba(0, 0, 0, 0.1)';
+            }}
+            onMouseLeave={(e) => {
+              e.target.style.transform = 'translateY(0)';
+              e.target.style.borderColor = '#E5E7EB';
+              e.target.style.boxShadow = '0 2px 8px rgba(0, 0, 0, 0.05)';
             }}
           >
-            <span style={{ fontSize: '2em' }}>⛑️</span>
-            <span style={{ fontWeight: '600', color: '#111827' }}>안전 가이드</span>
-            <span style={{ fontSize: '0.85em', color: '#374151' }}>필수 정보</span>
+            <span style={{ fontSize: '32px' }}>⛑️</span>
+            <span style={{ fontWeight: '600', color: '#1F2937', fontSize: '14px' }}>안전 가이드</span>
+            <span style={{ fontSize: '12px', color: '#6B7280' }}>필수 정보</span>
           </button>
         </div>
       </div>
@@ -314,21 +482,21 @@ const HomePage = () => {
           display: 'flex', 
           justifyContent: 'space-between', 
           alignItems: 'center', 
-          marginBottom: '15px' 
+          marginBottom: '16px' 
         }}>
           <h3 style={{ 
-            fontSize: '1.2em', 
+            fontSize: '20px', 
             fontWeight: '700', 
-            color: '#111827' 
+            color: '#1F2937' 
           }}>
             🔥 이번 주 인기 이벤트
           </h3>
           <button 
             onClick={() => navigate('/explore')}
             style={{ 
-              color: 'var(--primary)', 
+              color: '#059669', 
               textDecoration: 'none', 
-              fontSize: '0.9em', 
+              fontSize: '14px', 
               fontWeight: '600',
               background: 'none',
               border: 'none',
@@ -344,54 +512,86 @@ const HomePage = () => {
           // 웹: 그리드 레이아웃
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-          gap: '20px',
+          gap: '16px',
           paddingBottom: '0'
         } : {
           // 모바일: 가로 스크롤
           display: 'flex',
-          gap: '15px',
+          gap: '12px',
           overflowX: 'auto',
-          paddingBottom: '10px',
+          paddingBottom: '8px',
           WebkitOverflowScrolling: 'touch'
         }}>
           {events.map((event) => (
             <div 
               key={event.id}
-              className="event-card"
-              style={isDesktop ? {
+              style={Object.assign({
+                background: '#FFFFFF',
+                borderRadius: '16px',
+                overflow: 'hidden',
+                cursor: 'pointer',
+                transition: 'all 0.3s ease',
+                boxShadow: '0 2px 8px rgba(0, 0, 0, 0.05)',
+                border: '1px solid #F3F4F6'
+              }, isDesktop ? {
                 // 웹: 카드 크기 자동 조정
                 minWidth: 'auto',
                 width: '100%'
               } : {
                 // 모바일: 카드 크기 고정
-                minWidth: '250px',
+                minWidth: '240px',
                 flex: '0 0 auto'
-              }}
+              })}
               onClick={() => navigate('/explore')}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.transform = 'translateY(-4px)';
+                e.currentTarget.style.boxShadow = '0 8px 24px rgba(0, 0, 0, 0.12)';
+                e.currentTarget.style.borderColor = '#059669';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.transform = 'translateY(0)';
+                e.currentTarget.style.boxShadow = '0 2px 8px rgba(0, 0, 0, 0.05)';
+                e.currentTarget.style.borderColor = '#F3F4F6';
+              }}
             >
               <div style={{ 
-                height: '120px', 
-                background: event.gradient, 
-                display: 'flex', 
-                alignItems: 'center', 
-                justifyContent: 'center', 
-                fontSize: '2.5em', 
-                color: 'white' 
+                height: '160px', 
+                backgroundImage: `url(${event.image})`,
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+                borderRadius: '16px 16px 0 0',
+                position: 'relative',
+                overflow: 'hidden'
               }}>
-                {event.emoji}
+                <div style={{
+                  position: 'absolute',
+                  bottom: '8px',
+                  right: '8px',
+                  fontSize: '18px',
+                  background: 'rgba(255, 255, 255, 0.9)',
+                  borderRadius: '50%',
+                  width: '30px',
+                  height: '30px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center'
+                }}>
+                  {event.emoji}
+                </div>
               </div>
-              <div style={{ padding: '15px' }}>
+              <div style={{ padding: '12px' }}>
                 <h4 style={{ 
-                  fontWeight: '700', 
-                  marginBottom: '5px', 
-                  color: '#111827' 
+                  fontWeight: '600', 
+                  marginBottom: '4px', 
+                  color: '#1F2937',
+                  fontSize: '14px'
                 }}>
                   {event.title}
                 </h4>
                 <p style={{ 
-                  fontSize: '0.85em', 
-                  color: '#374151', 
-                  marginBottom: '10px' 
+                  fontSize: '12px', 
+                  color: '#6B7280', 
+                  marginBottom: '8px' 
                 }}>
                   {event.date} • {event.location}
                 </p>
@@ -401,16 +601,19 @@ const HomePage = () => {
                   alignItems: 'center' 
                 }}>
                   <span style={{ 
-                    color: 'var(--primary)', 
-                    fontWeight: '700' 
+                    color: '#059669', 
+                    fontWeight: '700',
+                    fontSize: '14px'
                   }}>
                     {event.price}
                   </span>
                   <span style={{ 
-                    background: 'var(--bg-light)', 
-                    padding: '3px 8px', 
+                    background: '#F3F4F6', 
+                    padding: '3px 6px', 
                     borderRadius: '10px', 
-                    fontSize: '0.8em' 
+                    fontSize: '11px',
+                    color: '#6B7280',
+                    fontWeight: '500'
                   }}>
                     👥 {event.participants}
                   </span>

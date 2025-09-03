@@ -125,7 +125,7 @@ const CalendarPage = () => {
   const getStatusStyle = (status) => {
     switch (status) {
       case 'completed':
-        return { background: 'var(--primary)', color: 'white' }
+        return { background: '#059669', color: 'white' }
       case 'upcoming':
         return { background: '#FFD700', color: '#222222' }
       case 'cancelled':
@@ -196,7 +196,7 @@ const CalendarPage = () => {
             fontSize: '14px',
             fontWeight: '600',
             cursor: 'pointer',
-            background: activeTab === 'registered' ? 'var(--primary)' : 'transparent',
+            background: activeTab === 'registered' ? '#059669' : 'transparent',
             color: activeTab === 'registered' ? 'white' : '#374151',
             transition: 'all 0.2s ease'
           }}
@@ -213,7 +213,7 @@ const CalendarPage = () => {
             fontSize: '14px',
             fontWeight: '600',
             cursor: 'pointer',
-            background: activeTab === 'upcoming' ? 'var(--primary)' : 'transparent',
+            background: activeTab === 'upcoming' ? '#059669' : 'transparent',
             color: activeTab === 'upcoming' ? 'white' : '#374151',
             transition: 'all 0.2s ease'
           }}
@@ -235,7 +235,7 @@ const CalendarPage = () => {
           alignItems: 'center',
           gap: '8px',
           marginBottom: '15px',
-          color: '#111827',
+          color: '#1F2937',
           fontSize: '16px',
           fontWeight: '600'
         }}>
@@ -287,7 +287,7 @@ const CalendarPage = () => {
                       fontWeight: isSelected ? '700' : '500',
                       color: day ? (isSelected ? 'white' : '#111827') : 'transparent',
                       background: isSelected 
-                        ? 'var(--primary)' 
+                        ? '#059669' 
                         : hasEvent 
                           ? 'rgba(255, 59, 92, 0.1)'
                           : 'transparent',
@@ -316,7 +316,7 @@ const CalendarPage = () => {
                         width: '4px',
                         height: '4px',
                         borderRadius: '50%',
-                        background: isSelected ? 'white' : 'var(--primary)'
+                        background: isSelected ? 'white' : '#059669'
                       }} />
                     )}
                   </div>
@@ -373,7 +373,7 @@ const CalendarPage = () => {
                     <h3 style={{
                       fontSize: '1.1em',
                       fontWeight: '700',
-                      color: '#111827',
+                      color: '#1F2937',
                       margin: 0
                     }}>
                       {event.title}
@@ -469,7 +469,7 @@ const CalendarPage = () => {
                   <h3 style={{
                     fontSize: '1.1em',
                     fontWeight: '700',
-                    color: '#111827',
+                    color: '#1F2937',
                     marginBottom: '8px'
                   }}>
                     {event.title}
@@ -512,7 +512,7 @@ const CalendarPage = () => {
                   </div>
                   
                   <button style={{
-                    background: 'var(--primary)',
+                    background: '#059669',
                     color: 'white',
                     border: 'none',
                     borderRadius: '8px',
@@ -526,7 +526,7 @@ const CalendarPage = () => {
                     e.target.style.background = '#e60023'
                   }}
                   onMouseLeave={(e) => {
-                    e.target.style.background = 'var(--primary)'
+                    e.target.style.background = '#059669'
                   }}>
                     참여 신청
                   </button>

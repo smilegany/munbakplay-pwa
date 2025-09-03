@@ -61,20 +61,54 @@ const TopNavigation = () => {
   ]
 
   return (
-    <nav className="top-nav">
+    <nav style={{
+      background: '#FFFFFF',
+      padding: '12px 20px',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      position: 'sticky',
+      top: 0,
+      zIndex: 100,
+      boxShadow: 'none',
+      border: 'none',
+      borderBottom: 'none',
+      borderTop: 'none',
+      borderLeft: 'none',
+      borderRight: 'none',
+      outline: 'none'
+    }}>
       {/* 로고 섹션 - 모든 화면에서 표시 */}
-      <div className="logo-section">
-        <div className="logo-circle">문</div>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+        <div style={{
+          width: '40px',
+          height: '40px',
+          background: '#059669',
+          borderRadius: '50%',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          color: '#FFFFFF',
+          fontWeight: 'bold',
+          fontSize: '16px'
+        }}>문</div>
         <div>
-          <span className="brand-text">문밖플레이</span>
-          <span className="brand-subtitle">Let'Go 문밖플레이 토탈 아웃도어 이벤트 플랫폼</span>
+          <div style={{ 
+            color: '#1F2937', 
+            fontSize: '18px', 
+            fontWeight: '600' 
+          }}>문밖플레이</div>
+          <div style={{ 
+            color: '#6B7280', 
+            fontSize: '12px' 
+          }}>토탈 아웃도어 플랫폼</div>
         </div>
       </div>
       
-      {/* 오른쪽 섹션: 네비게이션 탭들과 테마 토글 */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-        {/* 네비게이션 탭들 - 데스크톱에서만 표시 (md:flex) */}
-        <div className="nav-tabs hidden md:flex">
+      {/* 오른쪽 섹션: 네비게이션 탭들 */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+        {/* 네비게이션 탭들 - 데스크톱에서만 표시 */}
+        <div className="top-nav-menu" style={{ gap: '8px' }}>
           {navigationItems.map((item) => {
             const Icon = item.icon
             const isActive = location.pathname === item.path
@@ -83,7 +117,32 @@ const TopNavigation = () => {
               <Link
                 key={item.name}
                 to={item.path}
-                className={`nav-tab ${isActive ? 'active' : ''}`}
+                style={{
+                  padding: '8px 16px',
+                  borderRadius: '20px',
+                  background: isActive ? '#059669' : 'rgba(107, 114, 128, 0.1)',
+                  color: isActive ? '#FFFFFF' : '#6B7280',
+                  textDecoration: 'none',
+                  fontSize: '14px',
+                  fontWeight: '500',
+                  transition: 'all 0.2s ease',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  border: 'none'
+                }}
+                onMouseEnter={(e) => {
+                  if (!isActive) {
+                    e.target.style.background = 'rgba(107, 114, 128, 0.2)';
+                    e.target.style.color = '#1F2937';
+                  }
+                }}
+                onMouseLeave={(e) => {
+                  if (!isActive) {
+                    e.target.style.background = 'rgba(107, 114, 128, 0.1)';
+                    e.target.style.color = '#6B7280';
+                  }
+                }}
               >
                 <Icon size={16} />
                 <span>{item.label}</span>
@@ -91,38 +150,6 @@ const TopNavigation = () => {
             )
           })}
         </div>
-
-        {/* 테마 토글 버튼 */}
-        <button
-          onClick={toggleTheme}
-          style={{
-            background: 'rgba(255, 255, 255, 0.1)',
-            border: 'none',
-            borderRadius: '20px',
-            padding: '8px 12px',
-            color: 'var(--text-secondary)',
-            cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '6px',
-            fontSize: '14px',
-            fontWeight: '500',
-            transition: 'all 0.2s ease',
-          }}
-          onMouseEnter={(e) => {
-            e.target.style.backgroundColor = 'rgba(255, 255, 255, 0.2)'
-            e.target.style.color = 'var(--text-primary)'
-          }}
-          onMouseLeave={(e) => {
-            e.target.style.backgroundColor = 'rgba(255, 255, 255, 0.1)'
-            e.target.style.color = 'var(--text-secondary)'
-          }}
-        >
-          {isDarkMode ? <Sun size={16} /> : <Moon size={16} />}
-          <span className="hidden sm:inline">
-            {isDarkMode ? 'Light' : 'Dark'}
-          </span>
-        </button>
       </div>
     </nav>
   )

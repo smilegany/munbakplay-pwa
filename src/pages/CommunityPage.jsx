@@ -229,13 +229,14 @@ const CommunityPage = () => {
     <div>
       {/* 검색바 */}
       <div style={{
-        background: 'var(--bg-white)',
-        borderRadius: '15px',
-        padding: '15px',
-        marginBottom: '25px',
+        background: '#FFFFFF',
+        borderRadius: '16px',
+        padding: '16px',
+        marginBottom: '24px',
         display: 'flex',
         alignItems: 'center',
-        gap: '12px'
+        gap: '12px',
+        boxShadow: '0 2px 8px rgba(0, 0, 0, 0.05)'
       }}>
         <Search size={18} style={{ color: '#6B7280' }} />
         <input
@@ -247,7 +248,7 @@ const CommunityPage = () => {
             border: 'none',
             background: 'transparent',
             fontSize: '14px',
-            color: '#111827',
+            color: '#1F2937',
             width: '100%',
             outline: 'none'
           }}
@@ -268,7 +269,7 @@ const CommunityPage = () => {
             <h2 style={{
               fontSize: '18px',
               fontWeight: '700',
-              color: '#FFFFFF',
+              color: '#1F2937',
               marginBottom: '15px'
             }}>
               {category.title}
@@ -284,14 +285,15 @@ const CommunityPage = () => {
                 <div
                   key={community.id}
                   style={{
-                    background: community.gradient,
-                    borderRadius: '15px',
+                    background: '#FFFFFF',
+                    borderRadius: '16px',
                     padding: '20px',
                     position: 'relative',
                     overflow: 'hidden',
                     cursor: 'pointer',
                     transition: 'all 0.3s ease',
-                    textAlign: 'center'
+                    textAlign: 'center',
+                    boxShadow: '0 2px 8px rgba(0, 0, 0, 0.05)'
                   }}
                   onMouseEnter={(e) => {
                     e.currentTarget.style.transform = 'translateY(-4px)'
@@ -302,37 +304,35 @@ const CommunityPage = () => {
                     e.currentTarget.style.boxShadow = 'none'
                   }}
                 >
-                  {/* 중앙 흰색 원형 아이콘 영역 */}
+                  {/* 중앙 민트그린 원형 아이콘 영역 */}
                   <div style={{
                     width: '60px',
                     height: '60px',
-                    backgroundColor: 'white',
+                    backgroundColor: '#059669',
                     borderRadius: '50%',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                     margin: '0 auto 15px auto',
-                    boxShadow: '0 4px 12px rgba(0,0,0,0.1)'
+                    boxShadow: '0 4px 12px rgba(5, 150, 105, 0.2)'
                   }}>
-                    <community.icon size={28} style={{ color: '#111827' }} />
+                    <community.icon size={28} style={{ color: '#FFFFFF' }} />
                   </div>
                   
                   {/* 커뮤니티 정보 */}
                   <h3 style={{
                     fontSize: '16px',
                     fontWeight: '700',
-                    color: 'white',
-                    marginBottom: '8px',
-                    textShadow: '0 1px 3px rgba(0,0,0,0.2)'
+                    color: '#1F2937',
+                    marginBottom: '8px'
                   }}>
                     {community.name}
                   </h3>
                   
                   <p style={{
                     fontSize: '13px',
-                    color: 'rgba(255,255,255,0.9)',
-                    marginBottom: '15px',
-                    textShadow: '0 1px 2px rgba(0,0,0,0.1)'
+                    color: '#6B7280',
+                    marginBottom: '15px'
                   }}>
                     {community.members.toLocaleString()} members
                   </p>
@@ -345,9 +345,9 @@ const CommunityPage = () => {
                     }}
                     style={{
                       background: followedCommunities.has(community.id) 
-                        ? 'rgba(255,255,255,0.3)'
-                        : '#FF3B5C',
-                      color: 'white',
+                        ? '#F3F4F6'
+                        : '#059669',
+                      color: followedCommunities.has(community.id) ? '#6B7280' : 'white',
                       border: 'none',
                       borderRadius: '20px',
                       padding: '8px 16px',
@@ -359,12 +359,12 @@ const CommunityPage = () => {
                     }}
                     onMouseEnter={(e) => {
                       if (!followedCommunities.has(community.id)) {
-                        e.target.style.background = '#e60023'
+                        e.target.style.background = '#047857'
                       }
                     }}
                     onMouseLeave={(e) => {
                       if (!followedCommunities.has(community.id)) {
-                        e.target.style.background = '#FF3B5C'
+                        e.target.style.background = '#059669'
                       }
                     }}
                   >
@@ -411,7 +411,7 @@ const CommunityPage = () => {
         <h2 style={{
           fontSize: '18px',
           fontWeight: '700',
-          color: '#FFFFFF',
+          color: '#1F2937',
           marginBottom: '15px'
         }}>
           Your Communities
@@ -421,12 +421,13 @@ const CommunityPage = () => {
           <div
             key={community.id}
             style={{
-              background: community.gradient,
-              borderRadius: '15px',
+              background: '#FFFFFF',
+              borderRadius: '16px',
               padding: '20px',
               marginBottom: '15px',
               position: 'relative',
-              overflow: 'hidden'
+              overflow: 'hidden',
+              boxShadow: '0 2px 8px rgba(0, 0, 0, 0.05)'
             }}
           >
             <div style={{
@@ -438,31 +439,30 @@ const CommunityPage = () => {
                 <h3 style={{
                   fontSize: '16px',
                   fontWeight: '700',
-                  color: 'white',
-                  marginBottom: '6px',
-                  textShadow: '0 1px 2px rgba(0,0,0,0.1)'
+                  color: '#1F2937',
+                  marginBottom: '6px'
                 }}>
                   {community.name}
                 </h3>
                 <div style={{
                   fontSize: '12px',
-                  color: 'rgba(255,255,255,0.9)',
+                  color: '#6B7280',
                   marginBottom: '4px'
                 }}>
                   {community.category} • {community.members.toLocaleString()} members
                 </div>
                 <div style={{
                   fontSize: '11px',
-                  color: 'rgba(255,255,255,0.8)'
+                  color: '#9CA3AF'
                 }}>
                   Last activity: {community.lastActivity}
                 </div>
               </div>
               
               <button style={{
-                background: 'rgba(255,255,255,0.2)',
+                background: '#059669',
                 color: 'white',
-                border: '1px solid rgba(255,255,255,0.3)',
+                border: 'none',
                 borderRadius: '8px',
                 padding: '8px 16px',
                 fontSize: '12px',
@@ -471,10 +471,10 @@ const CommunityPage = () => {
                 transition: 'all 0.2s ease'
               }}
               onMouseEnter={(e) => {
-                e.target.style.background = 'rgba(255,255,255,0.3)'
+                e.target.style.background = '#047857'
               }}
               onMouseLeave={(e) => {
-                e.target.style.background = 'rgba(255,255,255,0.2)'
+                e.target.style.background = '#059669'
               }}>
                 View
               </button>
@@ -489,28 +489,29 @@ const CommunityPage = () => {
     <div style={{
       padding: '20px',
       paddingBottom: '100px',
-      background: 'var(--bg-dark)',
+      background: 'linear-gradient(135deg, #FEF7F0 0%, #FAE8E0 100%)',
       minHeight: '100vh'
     }}>
       {/* 페이지 헤더 */}
       <div style={{
-        background: 'var(--bg-white)',
-        borderRadius: '15px',
-        padding: '20px',
-        marginBottom: '20px'
+        background: '#FFFFFF',
+        borderRadius: '16px',
+        padding: '24px',
+        marginBottom: '20px',
+        boxShadow: '0 2px 8px rgba(0, 0, 0, 0.05)'
       }}>
         <h1 style={{
-          fontSize: '1.5em',
+          fontSize: '24px',
           fontWeight: '700',
-          marginBottom: '15px',
-          color: '#111827'
+          marginBottom: '16px',
+          color: '#1F2937'
         }}>Communities</h1>
         
         {/* Find/Yours 탭 */}
         <div style={{
           display: 'flex',
           gap: '0px',
-          background: 'var(--bg-light)',
+          background: '#F3F4F6',
           borderRadius: '12px',
           padding: '4px'
         }}>
@@ -524,8 +525,8 @@ const CommunityPage = () => {
               fontSize: '14px',
               fontWeight: '600',
               cursor: 'pointer',
-              background: activeTab === 'find' ? '#FF3B5C' : 'transparent',
-              color: activeTab === 'find' ? 'white' : '#6B7280',
+              background: activeTab === 'find' ? '#059669' : 'transparent',
+              color: activeTab === 'find' ? '#FFFFFF' : '#6B7280',
               transition: 'all 0.2s ease'
             }}
           >
@@ -541,8 +542,8 @@ const CommunityPage = () => {
               fontSize: '14px',
               fontWeight: '600',
               cursor: 'pointer',
-              background: activeTab === 'yours' ? '#FF3B5C' : 'transparent',
-              color: activeTab === 'yours' ? 'white' : '#6B7280',
+              background: activeTab === 'yours' ? '#059669' : 'transparent',
+              color: activeTab === 'yours' ? '#FFFFFF' : '#6B7280',
               transition: 'all 0.2s ease'
             }}
           >

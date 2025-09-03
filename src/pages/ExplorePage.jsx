@@ -17,7 +17,8 @@ const ExplorePage = () => {
       emoji: '🏔️',
       category: '트레킹',
       difficulty: '중급',
-      region: '강원도'
+      region: '강원도',
+      image: '/images/sunrise.jpeg'
     },
     {
       id: 2,
@@ -29,7 +30,8 @@ const ExplorePage = () => {
       emoji: '🚴',
       category: '사이클링',
       difficulty: '초급',
-      region: '서울/경기'
+      region: '서울/경기',
+      image: '/images/hanriver.jpeg'
     },
     {
       id: 3,
@@ -41,7 +43,8 @@ const ExplorePage = () => {
       emoji: '🏃',
       category: '러닝',
       difficulty: '초급',
-      region: '서울/경기'
+      region: '서울/경기',
+      image: '/images/running.png'
     },
     {
       id: 4,
@@ -53,7 +56,8 @@ const ExplorePage = () => {
       emoji: '⛰️',
       category: '트레킹',
       difficulty: '중급',
-      region: '서울/경기'
+      region: '서울/경기',
+      image: '/images/bukhansan.jpeg'
     },
     {
       id: 5,
@@ -65,7 +69,8 @@ const ExplorePage = () => {
       emoji: '🚣',
       category: '수상스포츠',
       difficulty: '초급',
-      region: '서울/경기'
+      region: '서울/경기',
+      image: '/images/kayak.jpg'
     },
     {
       id: 6,
@@ -77,7 +82,8 @@ const ExplorePage = () => {
       emoji: '🥾',
       category: '트레킹',
       difficulty: '고급',
-      region: '경상도'
+      region: '경상도',
+      image: '/images/jirisan.jpg'
     }
   ]
 
@@ -97,19 +103,25 @@ const ExplorePage = () => {
   })
 
   return (
-    <div className="explore-page">
+    <div className="explore-page" style={{
+      background: 'linear-gradient(135deg, #FEF7F0 0%, #FAE8E0 100%)',
+      minHeight: '100vh',
+      paddingBottom: '100px'
+    }}>
       {/* Explore Header */}
       <div style={{ 
-        background: 'var(--bg-white)', 
+        background: '#FFFFFF', 
         padding: '20px', 
-        boxShadow: 'var(--shadow)',
-        marginBottom: '20px'
+        boxShadow: '0 2px 8px rgba(0, 0, 0, 0.05)',
+        marginBottom: '20px',
+        borderRadius: '16px',
+        margin: '20px 20px 20px 20px'
       }}>
         <h1 style={{
           fontSize: '1.5em',
           fontWeight: '700',
           marginBottom: '15px',
-          color: '#111827'
+          color: '#1F2937'
         }}>탐색</h1>
         
         {/* Search Bar */}
@@ -125,11 +137,11 @@ const ExplorePage = () => {
             style={{
               width: '100%',
               padding: '12px 45px 12px 15px',
-              border: '2px solid var(--border)',
+              border: '1px solid #E5E7EB',
               borderRadius: '12px',
               fontSize: '14px',
-              background: 'var(--bg-light)',
-              color: '#111827'
+              background: '#F9FAFB',
+              color: '#1F2937'
             }}
           />
           <button style={{
@@ -164,8 +176,8 @@ const ExplorePage = () => {
                 fontWeight: '500',
                 cursor: 'pointer',
                 whiteSpace: 'nowrap',
-                background: activeFilter === tag ? 'var(--primary)' : 'var(--bg-light)',
-                color: activeFilter === tag ? 'white' : '#374151',
+                background: activeFilter === tag ? '#059669' : '#F3F4F6',
+                color: activeFilter === tag ? 'white' : '#6B7280',
                 transition: 'all 0.2s ease'
               }}
             >
@@ -176,13 +188,13 @@ const ExplorePage = () => {
       </div>
 
       {/* Events Section */}
-      <div style={{ padding: '20px' }}>
+      <div style={{ padding: '0 20px 20px 20px' }}>
         {/* Events Count */}
         <h2 style={{
           fontSize: '1.2em',
           fontWeight: '700',
           marginBottom: '20px',
-          color: '#111827'
+          color: '#1F2937'
         }}>
           {filteredEvents.length} events found
         </h2>
@@ -196,10 +208,10 @@ const ExplorePage = () => {
             <div 
               key={event.id}
               style={{ 
-                background: 'var(--bg-white)', 
-                borderRadius: '15px', 
+                background: '#FFFFFF', 
+                borderRadius: '16px', 
                 overflow: 'hidden', 
-                boxShadow: '0 2px 8px rgba(0, 0, 0, 0.08)',
+                boxShadow: '0 2px 8px rgba(0, 0, 0, 0.05)',
                 cursor: 'pointer',
                 transition: 'transform 0.2s ease'
               }}
@@ -211,27 +223,37 @@ const ExplorePage = () => {
               }}
             >
               <div style={{ 
-                height: '120px', 
-                background: 'var(--gradient-primary)', 
-                display: 'flex', 
-                alignItems: 'center', 
-                justifyContent: 'center', 
-                fontSize: '2.5em', 
-                color: 'white' 
+                height: '200px', 
+                backgroundImage: `url(${event.image})`,
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+                borderRadius: '16px 16px 0 0',
+                position: 'relative'
               }}>
-                {event.emoji}
+                <img 
+                  src={event.image} 
+                  alt={event.title}
+                  loading="lazy"
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover',
+                    borderRadius: '16px 16px 0 0',
+                    display: 'block'
+                  }}
+                />
               </div>
               <div style={{ padding: '15px' }}>
                 <h4 style={{ 
                   fontWeight: '700', 
                   marginBottom: '5px', 
-                  color: '#111827' 
+                  color: '#1F2937' 
                 }}>
                   {event.title}
                 </h4>
                 <p style={{ 
                   fontSize: '0.85em', 
-                  color: '#374151', 
+                  color: '#6B7280', 
                   marginBottom: '10px' 
                 }}>
                   {event.date} • {event.location}
@@ -242,16 +264,17 @@ const ExplorePage = () => {
                   alignItems: 'center' 
                 }}>
                   <span style={{ 
-                    color: 'var(--primary)', 
+                    color: '#059669', 
                     fontWeight: '700' 
                   }}>
                     {event.price}
                   </span>
                   <span style={{ 
-                    background: 'var(--bg-light)', 
+                    background: '#F3F4F6', 
                     padding: '3px 8px', 
                     borderRadius: '10px', 
-                    fontSize: '0.8em' 
+                    fontSize: '0.8em',
+                    color: '#6B7280'
                   }}>
                     👥 {event.participants}
                   </span>
@@ -265,7 +288,7 @@ const ExplorePage = () => {
           <div style={{
             textAlign: 'center',
             padding: '40px 20px',
-            color: '#374151'
+            color: '#6B7280'
           }}>
             <div style={{ fontSize: '3em', marginBottom: '10px' }}>🔍</div>
             <p>검색 결과가 없습니다.</p>

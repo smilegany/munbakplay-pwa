@@ -3,44 +3,44 @@
 @tailwind utilities;
 
 :root {
-  /* Munbakplay Brand Colors - 도전과 열정의 아웃도어 */
-  --primary: #FF3B5C;        /* 문밖플레이 시그니처 레드 */
-  --primary-light: #FF6B8A;  /* 밝은 핑크레드 */
-  --primary-dark: #E91E3A;   /* 진한 레드 */
-  --secondary: #00D4AA;      /* 자연의 민트그린 */
-  --accent: #FFD23F;         /* 활력의 옐로우 */
-  --success: #22C55E;        /* 안전 그린 */
-  --warning: #FF9800;        /* 주의 오렌지 */
+  /* Munbakplay New Light Theme Colors */
+  --primary: #059669;        /* 민트그린 액센트 */
+  --primary-light: #10B981;  /* 밝은 민트그린 */
+  --primary-dark: #047857;   /* 진한 민트그린 */
+  --secondary: #10B981;      /* 보조 민트그린 */
+  --accent: #06B6D4;         /* 시안 액센트 */
+  --success: #22C55E;        /* 성공 그린 */
+  --warning: #F59E0B;        /* 경고 오렌지 */
   --danger: #DC2626;         /* 위험 레드 */
   
-  /* Gradients */
-  --gradient-primary: linear-gradient(135deg, #FF3B5C 0%, #FF6B8A 100%);
-  --gradient-secondary: linear-gradient(135deg, #00D4AA 0%, #22C55E 100%);
-  --gradient-warm: linear-gradient(135deg, #FF3B5C 0%, #FFD23F 100%);
-  --gradient-hero: linear-gradient(135deg, #FF3B5C 0%, #E91E3A 100%);
+  /* New Light Gradients */
+  --gradient-primary: linear-gradient(135deg, #059669 0%, #10B981 100%);
+  --gradient-secondary: linear-gradient(135deg, #FEF7F0 0%, #FAE8E0 100%);
+  --gradient-warm: linear-gradient(135deg, #059669 0%, #06B6D4 100%);
+  --gradient-hero: linear-gradient(135deg, #FEF7F0 0%, #FAE8E0 100%);
 
-  /* Legacy support */
-  --munbakplay-yellow: #FFD700;
-  --munbakplay-red: #FF3B5C;
-  --munbakplay-green: #4CAF50;
+  /* Legacy support - updated to mint green */
+  --munbakplay-yellow: #059669; /* Changed from yellow to mint green */
+  --munbakplay-red: #059669;    /* Changed from red to mint green */
+  --munbakplay-green: #059669;  /* Updated to primary mint green */
 
-  /* Default Theme (Light) */
-  --bg-primary: #FFFFFF;
-  --bg-secondary: #FFF5F7;
-  --bg-tertiary: #F8F9FA;
-  --bg-light: #FFF5F7;
+  /* New Light Theme Backgrounds */
+  --bg-primary: linear-gradient(135deg, #FEF7F0 0%, #FAE8E0 100%);
+  --bg-secondary: #FFFFFF;
+  --bg-tertiary: #F9FAFB;
+  --bg-light: linear-gradient(135deg, #FEF7F0 0%, #FAE8E0 100%);
   --bg-white: #FFFFFF;
-  --bg-gray: #F8F9FA;
-  --text-primary: #111827;
-  --text-secondary: #374151;
-  --text-muted: #6B7280;
+  --bg-gray: #F3F4F6;
+  --text-primary: #1F2937;
+  --text-secondary: #6B7280;
+  --text-muted: #9CA3AF;
   --text-white: #FFFFFF;
   --border-color: #E5E7EB;
   --border: #E5E7EB;
   --card-bg: #FFFFFF;
   --nav-bg: #FFFFFF;
-  --shadow: 0 4px 6px -1px rgba(255, 59, 92, 0.1);
-  --shadow-lg: 0 10px 15px -3px rgba(255, 59, 92, 0.15);
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
   
   /* Dark Theme Colors */
   --bg-primary-dark: #1F2937;
@@ -86,14 +86,40 @@
   box-sizing: border-box;
 }
 
+/* Navigation 전역 스타일 - 모든 border 제거 */
+nav {
+  border: none !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  border-left: none !important;
+  border-right: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* 상단 네비게이션 하단 border 완전 제거 */
+nav:after,
+nav::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* Top navigation 특별 처리 */
+.top-nav,
+nav[style*="sticky"] {
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+
 html, body {
   height: 100%;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: var(--bg-primary);
+  background: var(--bg-primary);
   color: var(--text-primary);
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition: all 0.3s ease;
+  min-height: 100vh;
 }
 
 #root {
@@ -113,7 +139,7 @@ html, body {
 /* Top Navigation Styles - 반응형 디자인 */
 .top-nav {
   background-color: var(--nav-bg);
-  border-bottom: 1px solid var(--border-color);
+  /* border-bottom: 1px solid var(--border-color); */
   padding: 12px 20px;
   display: flex;
   align-items: center;
@@ -244,7 +270,7 @@ html, body {
   left: 0;
   right: 0;
   background-color: var(--bg-secondary);
-  border-top: 1px solid var(--border-color);
+  /* border-top: 1px solid var(--border-color); */
   padding: 12px 0;
   z-index: 100;
   transition: background-color 0.3s ease, border-color 0.3s ease;
@@ -449,7 +475,7 @@ html, body {
   justify-content: space-between;
   align-items: center;
   padding-top: 16px;
-  border-top: 1px solid var(--border-color);
+  /* border-top: 1px solid var(--border-color); */
 }
 
 .join-button {
@@ -977,7 +1003,7 @@ html, body {
   left: 0;
   right: 0;
   background: var(--bg-white);
-  border-top: 1px solid var(--border);
+  /* border-top: 1px solid var(--border); */
   display: flex;
   justify-content: space-around;
   padding: 10px 0 20px;
@@ -1054,4 +1080,129 @@ html, body {
 
 .bg-green {
   background-color: var(--munbakplay-green);
+}
+
+/* 반응형 네비게이션 */
+.top-nav-menu {
+  display: none !important;
+}
+
+.bottom-nav-menu {
+  display: flex !important;
+}
+
+@media (min-width: 768px) {
+  .top-nav-menu {
+    display: flex !important;
+  }
+  
+  .bottom-nav-menu {
+    display: none !important;
+  }
+}
+
+
+/* WELCOME 섹션 반응형 높이 */
+.welcome-section {
+  padding: 64px 20px 64px 20px !important;
+  min-height: 300px !important;
+}
+
+@media (max-width: 767px) {
+  .welcome-section {
+    padding: 48px 20px 48px 20px !important;
+    min-height: 250px !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .welcome-section {
+    padding: 80px 20px 80px 20px !important;
+    min-height: 350px !important;
+  }
+}
+
+
+/* 모든 검정 라인 완전 제거 - 최강 버전 */
+*, *:before, *:after {
+  border: none !important;
+  outline: none !important;
+}
+
+nav, .nav, header, .header {
+  border: none !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  border-left: none !important;
+  border-right: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+nav:before, nav:after, 
+.nav:before, .nav:after,
+header:before, header:after,
+.header:before, .header:after {
+  display: none !important;
+  content: none !important;
+  border: none !important;
+}
+
+/* TopNavigation 강제 스타일 */
+.top-navigation, .top-nav, [class*="Navigation"] {
+  border: none !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+
+/* 완전히 깨끗한 네비게이션 */
+body, html, #root {
+  border: none !important;
+  outline: none !important;
+}
+
+
+/* WELCOME 섹션 전용 수정 */
+.welcome-section {
+  border: none !important;
+  border-top: none !important;
+  outline: none !important;
+  margin-top: 0px !important;
+}
+
+/* 라이트 테마 색상 강제 */
+body {
+  background-color: #FEF7F0 !important;
+}
+
+.welcome-section {
+  background: #FFFFFF !important;
+}
+
+
+/* 문제가 되는 CSS 규칙 무효화 및 정확한 수정 */
+/* 모든 border 제거 규칙 취소 */
+.welcome-section, .welcome-section * {
+  border: initial !important;
+}
+
+/* WELCOME 섹션 정확한 스타일 복구 */
+.welcome-section {
+  background: #FFFFFF !important;
+  margin: 0px 20px 20px 20px !important;
+  margin-top: 0px !important;
+  border-radius: 20px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+  border: none !important;
+  border-top: none !important;
+}
+
+/* 페이지 전체 배경 복구 */
+body, html {
+  background: linear-gradient(135deg, #FEF7F0 0%, #FAE8E0 100%) !important;
+}
+
+/* 상위 컨테이너 배경 복구 */
+[style*="linear-gradient"] {
+  background: linear-gradient(135deg, #FEF7F0 0%, #FAE8E0 100%) !important;
 }
